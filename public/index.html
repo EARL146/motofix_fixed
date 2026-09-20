@@ -7816,7 +7816,7 @@ img {
   }
 </style>
 
-\n<style id="motofix-reference-login-design">
+<style id="motofix-reference-login-design">
 /* Reference-inspired MotoFix login modal — visual layer only */
 .mf-reference-auth{width:min(1460px,calc(100vw - 56px))!important;max-height:min(820px,calc(100vh - 48px))!important;border-radius:28px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 35px 100px rgba(0,0,0,.42)!important}
 .mf-reference-layout{display:grid!important;grid-template-columns:1fr 1.08fr!important;min-height:790px!important}
@@ -7858,7 +7858,7 @@ img {
 .mf-reference-panel .af-err{width:min(100%,660px);box-sizing:border-box;margin-top:10px}
 @media(max-width:900px){.mf-reference-auth{width:calc(100vw - 24px)!important;max-height:calc(100vh - 24px)!important;border-radius:22px!important}.mf-reference-layout{grid-template-columns:1fr!important;min-height:0!important}.mf-reference-side{display:none!important}.mf-reference-panel{min-height:calc(100vh - 24px)!important;padding:54px 24px 28px!important}.mf-reference-brand img{width:86px;height:86px}.mf-reference-wordmark strong{font-size:38px}.mf-reference-heading h3{font-size:28px!important}.mf-reference-sub{font-size:14px!important}.mf-reference-social,.mf-reference-or,.mf-reference-main-login,.mf-reference-email,.mf-reference-admin{width:100%!important}}
 @media(max-width:520px){.mf-reference-panel{padding-left:16px!important;padding-right:16px!important}.mf-reference-close{top:12px!important;right:12px!important;width:42px!important;height:42px!important}.mf-reference-brand{margin-bottom:18px}.mf-reference-tiktok,.mf-reference-main-login{min-height:58px!important;height:58px!important}.mf-reference-social .mf-google-wrap{min-height:58px!important}.mf-reference-or{margin:18px 0!important}}
-</style>\n
+</style>
 <style id="motofix-exact-reference-overrides">
 /* Exact visual match to the supplied MotoFix login reference. */
 .mf-reference-auth{width:min(1105px,calc(100vw - 44px))!important;height:min(790px,calc(100vh - 42px))!important;min-height:0!important;max-height:none!important;border-radius:27px!important;overflow:hidden!important;background:#fff!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 30px 90px rgba(0,0,0,.38)!important}
@@ -7944,6 +7944,489 @@ img {
 .mf-reference-admin span i:first-child{display:none!important}
 .mf-reference-admin:hover,.mf-reference-admin:focus-visible{background:#f25520!important;color:#fff!important;transform:translateY(-1px)}
 .mf-reference-admin:hover span,.mf-reference-admin:focus-visible span{background:#f25520!important;color:#fff!important}
+</style>
+
+<style id="motofix-ai-mobile-scroll-fix">
+/* MotoFix AI Assistant — mobile scrolling fix */
+@media (max-width: 640px) {
+  .chatbox {
+    height: min(680px, calc(100dvh - 120px)) !important;
+    max-height: calc(100dvh - 120px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* The previous mobile rule used overflow:hidden on every child,
+     which accidentally disabled vertical scrolling in .chat-msgs. */
+  .chatbox .chat-msgs {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+    scroll-behavior: smooth !important;
+  }
+
+  .chatbox .chat-head,
+  .chatbox .chat-welcome,
+  .chatbox .chat-chips,
+  .chatbox .chat-foot {
+    flex-shrink: 0 !important;
+  }
+
+  .chatbox .chat-foot {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .chatbox {
+    height: min(680px, calc(100dvh - 106px)) !important;
+    max-height: calc(100dvh - 106px) !important;
+  }
+}
+</style>
+
+
+<style id="motofix-mobile-premium-final">
+/* =========================================================
+   MotoFix FINAL MOBILE UI
+   - Premium mobile login
+   - Reliable AI close button
+   - Phone-only navigation remains untouched
+   ========================================================= */
+
+@media (max-width: 640px) {
+  /* Premium account/login screen */
+  #authOverlay {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px !important;
+    background:
+      radial-gradient(circle at 50% 8%, rgba(255,94,35,.20), transparent 42%),
+      rgba(3,8,16,.88) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+
+  #authOverlay .mf-reference-auth {
+    width: min(100%, 430px) !important;
+    height: min(760px, calc(100dvh - 20px)) !important;
+    max-height: calc(100dvh - 20px) !important;
+    min-height: 0 !important;
+    border-radius: 26px !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+    overflow: hidden !important;
+    background: #07101c !important;
+    box-shadow: 0 28px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,91,32,.08) !important;
+  }
+
+  #authOverlay .mf-reference-layout {
+    display: block !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  #authOverlay .mf-reference-side {
+    display: none !important;
+  }
+
+  #authOverlay .mf-reference-panel {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    padding: 58px 20px 26px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    justify-content: flex-start !important;
+    background:
+      radial-gradient(circle at 50% -12%, rgba(255,91,32,.17), transparent 38%),
+      linear-gradient(180deg, #081321 0%, #07101c 55%, #050b13 100%) !important;
+    color: #fff !important;
+  }
+
+  /* Premium X — inside the modal so it cannot be clipped or covered */
+  #authOverlay .mf-reference-close {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255,255,255,.20) !important;
+    background: rgba(255,255,255,.09) !important;
+    color: #fff !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    z-index: 9999 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.28), 0 0 0 1px rgba(255,94,35,.20) !important;
+    -webkit-tap-highlight-color: transparent !important;
+    touch-action: manipulation !important;
+  }
+
+  #authOverlay .mf-reference-close:hover,
+  #authOverlay .mf-reference-close:focus-visible {
+    background: #ff5b20 !important;
+    color: #fff !important;
+    transform: scale(1.04) !important;
+    outline: none !important;
+  }
+
+  #authOverlay .mf-reference-close:active {
+    transform: scale(.94) !important;
+  }
+
+  #authOverlay .mf-reference-brand {
+    margin: 2px auto 24px !important;
+  }
+
+  #authOverlay .mf-reference-brand img {
+    width: 82px !important;
+    height: 82px !important;
+    filter: drop-shadow(0 10px 22px rgba(255,91,32,.20)) !important;
+  }
+
+  #authOverlay .mf-reference-wordmark strong {
+    color: #f7f9fc !important;
+    font-size: 39px !important;
+    letter-spacing: -2.8px !important;
+  }
+
+  #authOverlay .mf-reference-wordmark strong span {
+    color: #ff642d !important;
+  }
+
+  #authOverlay .mf-reference-wordmark small {
+    color: #9aa8ba !important;
+    font-size: 10px !important;
+    letter-spacing: 5px !important;
+    margin-top: 8px !important;
+  }
+
+  #authOverlay .mf-reference-heading h3 {
+    color: #fff !important;
+    font-size: 28px !important;
+    letter-spacing: -.7px !important;
+  }
+
+  #authOverlay .mf-reference-sub {
+    color: #9ba9ba !important;
+    font-size: 14px !important;
+    margin: 8px 0 22px !important;
+  }
+
+  #authOverlay .mf-reference-social {
+    width: 100% !important;
+    gap: 11px !important;
+  }
+
+  /* Keep Google widget readable while fitting the dark card */
+  #authOverlay .mf-reference-social .mf-google-wrap {
+    min-height: 52px !important;
+    height: 52px !important;
+    border-radius: 13px !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  #authOverlay .mf-reference-social .mf-google-wrap > div,
+  #authOverlay .mf-reference-social .mf-google-wrap iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #authOverlay .mf-reference-tiktok {
+    height: 54px !important;
+    min-height: 54px !important;
+    border-radius: 13px !important;
+    border: 1px solid #33465d !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+  }
+
+  #authOverlay .mf-reference-tiktok .fa-chevron-right {
+    color: #aeb9c8 !important;
+    right: 18px !important;
+  }
+
+  #authOverlay .mf-reference-or {
+    width: 100% !important;
+    margin: 20px 0 !important;
+    gap: 14px !important;
+    color: #8795a7 !important;
+    font-size: 12px !important;
+  }
+
+  #authOverlay .mf-reference-or span {
+    background: #2b3a4d !important;
+  }
+
+  #authOverlay .mf-reference-admin {
+    width: 100% !important;
+    margin: 0 auto !important;
+    border-radius: 13px !important;
+    box-shadow: 0 12px 30px rgba(255,91,32,.24) !important;
+  }
+
+  #authOverlay .mf-reference-admin span {
+    height: 56px !important;
+    min-height: 56px !important;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg,#ff6b2f,#f04b16) !important;
+    color: #fff !important;
+    border: 0 !important;
+    font-size: 15px !important;
+  }
+
+  #authOverlay .mf-reference-note {
+    color: #8290a1 !important;
+    font-size: 10.5px !important;
+    line-height: 1.55 !important;
+    margin-top: 14px !important;
+  }
+
+  /* AI Assistant close button: always tappable on phones */
+  #chatbox .chat-close-float {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 2px solid rgba(255,255,255,.92) !important;
+    background: #fff !important;
+    color: #e94d1a !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10001 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.28) !important;
+  }
+
+  #chatbox .chat-close-float:hover,
+  #chatbox .chat-close-float:focus-visible {
+    background: #e94d1a !important;
+    color: #fff !important;
+    outline: none !important;
+  }
+
+  /* Give the AI header enough room so the close control never overlaps text */
+  #chatbox .chat-head {
+    padding-right: 58px !important;
+  }
+
+  /* AI overlay must stay behind the chat but remain clickable outside it */
+  #chatOverlay {
+    z-index: 2490 !important;
+  }
+
+  #chatbox {
+    z-index: 2500 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #authOverlay {
+    padding: 7px !important;
+  }
+
+  #authOverlay .mf-reference-auth {
+    width: 100% !important;
+    height: calc(100dvh - 14px) !important;
+    max-height: calc(100dvh - 14px) !important;
+    border-radius: 22px !important;
+  }
+
+  #authOverlay .mf-reference-panel {
+    padding: 54px 16px 20px !important;
+  }
+
+  #authOverlay .mf-reference-brand img {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  #authOverlay .mf-reference-wordmark strong {
+    font-size: 34px !important;
+  }
+
+  #authOverlay .mf-reference-heading h3 {
+    font-size: 25px !important;
+  }
+
+  #authOverlay .mf-reference-close {
+    top: 11px !important;
+    right: 11px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+</style>
+
+
+<style id="motofix-ai-close-final-css">
+@media (max-width: 640px){
+  #chatbox .chat-close-float{
+    position:absolute !important;
+    top:10px !important; right:10px !important;
+    width:42px !important; height:42px !important;
+    min-width:42px !important; min-height:42px !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    z-index:2147483647 !important;
+    pointer-events:auto !important;
+    touch-action:manipulation !important;
+    cursor:pointer !important;
+  }
+}
+</style>
+
+<style id="motofix-chat-close-final">
+/* Final AI chat close control: keep it inside the header so mobile browsers cannot lose the tap target. */
+.chat-head-btns .chat-close-float{
+  position:relative !important;
+  top:auto !important;
+  right:auto !important;
+  width:32px !important;
+  height:32px !important;
+  min-width:32px !important;
+  min-height:32px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.16) !important;
+  border:1.5px solid rgba(255,255,255,.75) !important;
+  color:#fff !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  line-height:1 !important;
+  font-size:18px !important;
+  font-weight:900 !important;
+  cursor:pointer !important;
+  z-index:20 !important;
+  pointer-events:auto !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:transparent !important;
+} 
+.chat-head-btns .chat-close-float:hover,
+.chat-head-btns .chat-close-float:focus-visible{
+  background:rgba(255,255,255,.30) !important;
+  color:#fff !important;
+  transform:none !important;
+  outline:none !important;
+}
+@media(max-width:640px){
+  #chatbox .chat-head{padding-right:10px !important;}
+  #chatbox .chat-head-btns{gap:7px !important; z-index:30 !important;}
+  #chatbox .chat-head-btns button.chat-close-float{
+    width:40px !important;
+    height:40px !important;
+    min-width:40px !important;
+    min-height:40px !important;
+    font-size:20px !important;
+    border-width:2px !important;
+    background:rgba(255,255,255,.16) !important;
+  }
+}
+</style>
+
+<style id="motofix-chat-mobile-final">
+/* FINAL MOBILE AI CHAT FIX */
+#chatbox.hidden { display: none !important; }
+#chatOverlay.hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  #chatbox {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: 88px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: min(680px, calc(100dvh - 106px)) !important;
+    max-height: calc(100dvh - 106px) !important;
+    margin: 0 !important;
+    z-index: 2500 !important;
+    box-sizing: border-box !important;
+  }
+
+  #chatbox.hidden { display: none !important; }
+
+  #chatbox .chat-head {
+    position: relative !important;
+    z-index: 2 !important;
+    padding-right: 8px !important;
+    overflow: hidden !important;
+  }
+
+  #chatbox .chat-head-info { min-width: 0 !important; }
+  #chatbox .chat-head-btns {
+    position: relative !important;
+    z-index: 2147483646 !important;
+    flex-shrink: 0 !important;
+    pointer-events: auto !important;
+  }
+
+  #chatbox #chatCloseFloat {
+    position: relative !important;
+    inset: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    border: 2px solid rgba(255,255,255,.92) !important;
+    background: rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    z-index: 2147483647 !important;
+  }
+
+  #chatbox #chatCloseFloat:active {
+    transform: scale(.94) !important;
+    background: rgba(255,255,255,.30) !important;
+  }
+
+  #chatbox .chat-msgs {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -8610,9 +9093,6 @@ img {
 
 <!-- CHATBOX -->
 <div class="chatbox hidden" id="chatbox" style="position:fixed;">
-  <!-- Floating close button outside chatbox border -->
-  <button class="chat-close-float" id="chatCloseFloat" onclick="toggleChat()" title="Close chat" aria-label="Close chat">✕</button>
-
   <!-- Header -->
   <div class="chat-head" id="chatDragHandle" style="cursor:move;">
     <div class="chat-head-info">
@@ -8623,7 +9103,8 @@ img {
       </div>
     </div>
     <div class="chat-head-btns">
-      <button onclick="chatClear()" title="Clear chat"><i class="fas fa-rotate-right" style="font-size:0.75rem"></i></button>
+      <button type="button" onclick="chatClear(); return false;" title="Clear chat" aria-label="Clear chat"><i class="fas fa-rotate-right" style="font-size:0.75rem"></i></button>
+      <button type="button" class="chat-close-float" id="chatCloseFloat" onclick="return closeChatAssistant(event)" title="Close chat" aria-label="Close chat">✕</button>
     </div>
   </div>
 
@@ -14463,9 +14944,18 @@ async function _doConfirmCartOrder(gpsResult){
     flex-direction: column !important;
   }
 
+  .nav-dropdown.cart-dd {
+    z-index: 20000 !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   .nav-dropdown.cart-dd.open {
     opacity: 1 !important;
+    visibility: visible !important;
     pointer-events: auto !important;
+    z-index: 20000 !important;
   }
 
   .mobile-cart-header {
@@ -14615,9 +15105,257 @@ async function _doConfirmCartOrder(gpsResult){
 }
 </style>
 
+
+<style id="motofix-mobile-ux-final-v1">
+/* =========================================================
+   MOBILE UX FINAL HARDENING
+   - Cart opens as a true viewport-level sheet on phones.
+   - Product details/reviews use the full phone width with no
+     exposed page background or horizontal overflow.
+   - Desktop behavior is untouched.
+   ========================================================= */
+@media (max-width: 768px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden !important; }
+
+  /* CART: force viewport-level layer */
+  .nav-dropdown.cart-dd.mobile-cart-portal,
+  body > .nav-dropdown.cart-dd {
+    position: fixed !important;
+    inset: 0 0 60px 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: calc(100dvh - 60px) !important;
+    max-height: calc(100dvh - 60px) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    z-index: 99999 !important;
+  }
+  .nav-dropdown.cart-dd.mobile-cart-portal.open,
+  body > .nav-dropdown.cart-dd.open {
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+  }
+  .nav-dropdown.cart-dd.mobile-cart-portal:not(.open),
+  body > .nav-dropdown.cart-dd:not(.open) {
+    visibility:hidden !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+  }
+
+  /* Product detail modal: true edge-to-edge phone sheet */
+  #modalBg { position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; }
+  #modal {
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw !important;
+    max-width:100vw !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-sizing:border-box !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+  }
+  #modal .modal-layout,
+  #modal .modal-reviews {
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+  #modal .modal-left,
+  #modal .modal-right,
+  #modal .modal-reviews { box-sizing:border-box !important; min-width:0 !important; }
+  #modal .modal-left { width:100% !important; padding:14px !important; }
+  #modal .modal-right { width:100% !important; padding:14px !important; overflow-x:hidden !important; }
+  #modal .modal-main-img,
+  #modal .modal-carousel { width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
+  #modal .modal-title,
+  #modal .modal-desc,
+  #modal .modal-right > * { max-width:100% !important; overflow-wrap:anywhere !important; }
+  #modal .modal-actions { width:100% !important; box-sizing:border-box !important; }
+  #modal .modal-actions button { min-width:0 !important; }
+  #modal .modal-reviews { padding:14px !important; }
+  #modal .rv-summary { flex-wrap:wrap !important; width:100% !important; box-sizing:border-box !important; }
+  #modal .rv-list, #modal .rv-form { width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
+  #modal .rv-item-head { min-width:0 !important; }
+  #modal .rv-item-head > div { min-width:0 !important; }
+  #modal .rv-uname, #modal .rv-udate { overflow-wrap:anywhere !important; }
+  #modal .rv-like-btn { flex-shrink:0 !important; }
+  #modal .rv-form textarea { max-width:100% !important; }
+}
+
+@media (max-width:380px) {
+  #modal .modal-left, #modal .modal-right, #modal .modal-reviews { padding-left:10px !important; padding-right:10px !important; }
+  #modal .modal-actions { gap:6px !important; }
+  #modal .modal-actions button { font-size:.76rem !important; padding:10px 6px !important; }
+}
+</style>
+<style id="motofix-mobile-home-bottomnav-v2">
+
+/* MOBILE HOME + BOTTOM NAV - MOBILE ONLY */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+    }
+
+    body {
+        padding-bottom: 68px !important;
+    }
+
+    /* HOME FULL WIDTH */
+    main,
+    .main,
+    #homePage,
+    .home-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* HERO */
+    .hero,
+    .hero-slides,
+    .hero-slide {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* BOTTOM NAV */
+    .mobile-bottom-nav,
+    #mobileBottomNav,
+    .bottom-nav {
+        width: 100% !important;
+        max-width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* FIVE BUTTONS */
+    .mobile-bottom-nav .mbn-btn,
+    #mobileBottomNav .mbn-btn,
+    .bottom-nav .mbn-btn {
+        flex: 1 1 20% !important;
+        min-width: 0 !important;
+        width: 20% !important;
+        max-width: 20% !important;
+        box-sizing: border-box !important;
+    }
+
+
+
+}
+</style>
+
+<style id="motofix-mobile-layout-fix">
+  /* Keep the Home page flush to the phone viewport. */
+  main,.main,.home-page,#homePage,.hero,.categories-section,.products-section,
+  .mechanics-section,.ranking-section,.mini-banners,.section-wrap,.content-wrap{
+    width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  }
+  .hero,.mini-banners,.products-section,.mechanics-section,.ranking-section{
+    margin-left:0!important;margin-right:0!important;
+  }
+  .hero-slides{width:100%!important;max-width:100%!important;overflow:hidden!important;}
+  .hero-slide{width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+  .slide-content{max-width:92%!important;min-width:0!important;}
+  .slide-content h1,.slide-content p,.slide-desc{overflow-wrap:anywhere!important;}
+  .cat-icons,.products-grid,.mini-banners{width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+  .products-grid{padding-left:10px!important;padding-right:10px!important;gap:10px!important;}
+  .prod-card{min-width:0!important;width:100%!important;box-sizing:border-box!important;}
+  .pc-info{min-width:0!important;}
+  .pc-name,.pc-brand,.pc-price{overflow-wrap:anywhere!important;}
+
+  /* Premium fixed mobile navigation: five equal destinations, no side gap. */
+  .mobile-bottom-nav{
+    display:flex!important;
+    position:fixed!important;
+    left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;
+    height:calc(64px + env(safe-area-inset-bottom))!important;
+    padding:5px 6px env(safe-area-inset-bottom)!important;
+    box-sizing:border-box!important;
+    background:rgba(18,18,20,.97)!important;
+    border-top:1px solid rgba(255,255,255,.10)!important;
+    box-shadow:0 -8px 28px rgba(0,0,0,.30)!important;
+    backdrop-filter:blur(16px)!important;
+    -webkit-backdrop-filter:blur(16px)!important;
+    z-index:100000!important;
+    gap:4px!important;
+  }
+  .mbn-btn{
+    flex:1 1 20%!important;
+    width:20%!important;min-width:0!important;max-width:none!important;
+    height:54px!important;
+    margin:0!important;padding:5px 2px!important;
+    border:0!important;border-radius:13px!important;
+    color:#a7a7ad!important;
+    background:transparent!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:3px!important;
+    font-size:.60rem!important;font-weight:800!important;
+    line-height:1!important;
+    overflow:visible!important;
+  }
+  .mbn-btn i{
+    font-size:1.12rem!important;line-height:1!important;
+    width:24px!important;height:22px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  .mbn-btn.active{
+    color:var(--or,#ff6a00)!important;
+    background:rgba(255,106,0,.11)!important;
+  }
+  .mbn-btn.active i{color:var(--or,#ff6a00)!important;}
+  .mbn-btn:active{transform:scale(.96)!important;}
+  .mbn-badge{
+    top:3px!important;right:calc(50% - 18px)!important;
+    min-width:17px!important;height:17px!important;
+    border-radius:9px!important;
+    font-size:.55rem!important;
+    border:2px solid #121214!important;
+  }
+
+  /* Give the page enough breathing room above the fixed nav. */
+  .footer{margin-bottom:8px!important;}
+
+@media (max-width:380px){
+  .mobile-bottom-nav{padding-left:3px!important;padding-right:3px!important;gap:2px!important;}
+  .mbn-btn{border-radius:11px!important;font-size:.56rem!important;}
+  .mbn-btn i{font-size:1.05rem!important;}
+}
+</style>
+<style id="motofix-mobile-bottomnav-desktop-safety">
+  /* Desktop/tablet: bottom navigation is mobile-only. */
+  .mobile-bottom-nav, #mobileBottomNav { display: none !important; }
+  @media (max-width: 768px) {
+    .mobile-bottom-nav, #mobileBottomNav { display: flex !important; }
+  }
+</style>
+
 <!-- MOBILE BOTTOM NAV BAR -->
 <nav class="mobile-bottom-nav" id="mobileBottomNav">
-  <button class="mbn-btn active" id="mbnHome" onclick="mbnGo('home')">
+  <button class="mbn-btn active" id="mbnHome" onclick="window.scrollTo({top:0,behavior:'smooth'});mbnGo('home')">
     <i class="fas fa-home"></i>
     <span>Home</span>
   </button>
@@ -14625,7 +15363,7 @@ async function _doConfirmCartOrder(gpsResult){
     <i class="fas fa-search"></i>
     <span>Search</span>
   </button>
-  <button class="mbn-btn" id="mbnCart" onclick="document.getElementById('cartToggle')?.click();mbnGo('cart')">
+  <button class="mbn-btn" id="mbnCart" onclick="toggleMobileCart(event);mbnGo('cart')">
     <i class="fas fa-shopping-cart"></i>
     <span>Cart</span>
     <span class="mbn-badge" id="mbnCartBadge" style="display:none">0</span>
@@ -14640,6 +15378,27 @@ async function _doConfirmCartOrder(gpsResult){
   </button>
 </nav>
 <script>
+// Mobile cart: open the existing cart dropdown directly. This avoids relying on a
+// synthetic click on the desktop cart button, which can be unreliable on mobile.
+function toggleMobileCart(event){
+  if(event) { event.preventDefault(); event.stopPropagation(); }
+  const d=document.getElementById('cartDd');
+  if(!d) return;
+  const isOpen=d.classList.contains('open');
+  document.querySelectorAll('.nav-dropdown').forEach(x=>x.classList.remove('open'));
+  // On phones, move the existing cart element to <body> so no parent navbar
+  // stacking/overflow rule can clip it. The same element and existing renderer
+  // are preserved, so cart data/backend behavior is unchanged.
+  if(window.matchMedia('(max-width: 768px)').matches && d.parentElement!==document.body){
+    document.body.appendChild(d);
+  }
+  d.classList.add('mobile-cart-portal');
+  if(!isOpen){
+    d.classList.add('open');
+    if(typeof renderCartDropdown==='function') renderCartDropdown();
+  }
+}
+
 function mbnGo(tab){
   document.querySelectorAll('.mbn-btn').forEach(b=>b.classList.remove('active'));
   const btn=document.getElementById('mbn'+tab.charAt(0).toUpperCase()+tab.slice(1));
@@ -15273,6 +16032,91 @@ function _gpsInitManualMap() {
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initRankingScrollHint);
   else initRankingScrollHint();
+})();
+</script>
+
+<script id="motofix-ai-close-final-fix">
+(function(){
+  function closeChat(e){
+    if(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+    }
+    var box=document.getElementById('chatbox');
+    var overlay=document.getElementById('chatOverlay');
+    var fab=document.getElementById('chatFab');
+    var badge=document.getElementById('chatFabBadge');
+    var themeFab=document.getElementById('themeLangFab');
+
+    if(box){
+      box.classList.add('hidden');
+      box.style.removeProperty('left');
+      box.style.removeProperty('top');
+      box.style.removeProperty('right');
+      box.style.removeProperty('bottom');
+    }
+    if(overlay) overlay.classList.add('hidden');
+    if(badge) badge.style.display='none';
+    if(fab) fab.setAttribute('aria-expanded','false');
+    if(themeFab) themeFab.style.display='flex';
+    return false;
+  }
+
+  window.closeChatAssistant=closeChat;
+
+  function bind(){
+    var btn=document.getElementById('chatCloseFloat');
+    if(!btn || btn.dataset.mfCloseBound==='1') return;
+    btn.dataset.mfCloseBound='1';
+    // Capture the touch/click before any parent can toggle the chat back open.
+    btn.addEventListener('touchstart',closeChat,{capture:true,passive:false});
+    btn.addEventListener('pointerdown',closeChat,{capture:true,passive:false});
+    btn.addEventListener('click',closeChat,{capture:true,passive:false});
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind);
+  else bind();
+
+  new MutationObserver(bind).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+
+
+
+<script id="motofix-chat-close-delegated-final">
+(function () {
+  function closeChatFromMobile(e) {
+    var btn = e && e.target && e.target.closest ? e.target.closest('#chatCloseFloat') : null;
+    if (!btn) return;
+
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+
+    var box = document.getElementById('chatbox');
+    var overlay = document.getElementById('chatOverlay');
+    var fab = document.getElementById('chatFab');
+    var themeFab = document.getElementById('themeLangFab');
+
+    if (box) {
+      box.classList.add('hidden');
+      box.style.removeProperty('left');
+      box.style.removeProperty('top');
+      box.style.removeProperty('right');
+      box.style.removeProperty('bottom');
+    }
+    if (overlay) overlay.classList.add('hidden');
+    if (fab) fab.setAttribute('aria-expanded', 'false');
+    if (themeFab) themeFab.style.display = 'flex';
+
+    return false;
+  }
+
+  ['pointerdown', 'touchstart', 'click'].forEach(function (type) {
+    document.addEventListener(type, closeChatFromMobile, true);
+  });
 })();
 </script>
 </body>
